@@ -1,9 +1,9 @@
 \documentclass[10pt,a4paper,roman,english,colorlinks]{moderncv}
-\moderncvstyle{classic}
 \moderncvcolor{blue}
+\moderncvstyle{classic}
 
 \usepackage[utf8]{inputenc}
-\usepackage[scale=0.86,a4paper]{geometry}
+\usepackage[scale=0.88,a4paper]{geometry}
 \usepackage[english]{babel}
 \setlength{\hintscolumnwidth}{3cm}
 
@@ -18,29 +18,61 @@
 \makecvtitle
 
 \section{Profile}
-\cvitem{}{Statistics graduate with experience in applied analysis, Python projects and research support. Currently studying data science with machine learning and AI through Cambridge PACE and FourthRev. Work includes customer segmentation, regression implementation, Bayesian optimisation and reproducible learning resources.}
+\cvitem{}{Statistician and data scientist experienced in Python analysis, statistical modelling and reproducible workflows. Work spans customer segmentation, active-learning simulation tooling and Python regression for drop-impact research published in \textit{Physical Review Letters}. Undertaking the Cambridge PACE / FourthRev Data Science with Machine Learning \& AI Career Accelerator.}
+\cvitem{Right to work}{UK Global Talent dependant visa (valid to June 2029); no employer sponsorship required.}
 
 \section{Technical Skills}
-\cvitem{Programming}{Python, R, MATLAB; working knowledge of C/C++}
-\cvitem{Data \& ML}{pandas, NumPy, scikit-learn, PyTorch, statistical modelling, data visualisation}
-\cvitem{Tools}{Jupyter, Git/GitHub, \LaTeX}
+\cvitem{Programming}{Python (pandas, NumPy, scikit-learn), R, MATLAB; C/C++ (earlier)}
+\cvitem{Modelling \& ML}{Statistical modelling (regression, clustering, PCA, hypothesis testing, survival analysis, Bayesian optimisation, Gaussian processes); deep learning basics (PyTorch; TensorFlow/Keras in current coursework)}
+\cvitem{Tools \& BI}{Git/GitHub, Jupyter, \LaTeX; Power BI (Microsoft Learn training)}
+\cvitem{Data protection}{Understanding the GDPR (University of Groningen via FutureLearn, 97\%)}
 
 \section{Selected Projects}
-\cventry{Oct 2026}{E-commerce Customer Segmentation}{Cambridge Career Accelerator mini-project}{}{}{Analysed 951,669 transaction rows in Python and engineered five features for 68,300 customers. Checked data quality, fitted five K-means segments and compared cluster counts using inertia and sampled silhouette analysis. Profiled segments in original units and visualised them with PCA and t-SNE; used a sampled hierarchical dendrogram as exploratory evidence.}
-\cventry{2026}{\href{https://github.com/AnjaliML/DataScience-Python101}{Data Science Python 101}}{Python learning resource}{}{}{Lessons, exercises, automated checks and accessibility features. Covers data preparation, analysis and model evaluation.}
-\cventry{2024--25}{\href{https://github.com/AnjaliML/ML101}{ML101}}{Machine learning notebooks}{}{}{Implemented examples of Gaussian process regression, Bayesian optimisation and related methods.}
-\cventry{2024}{\href{https://github.com/AnjaliML/findingPi}{findingPi}}{Numerical computing notebooks}{}{}{Explored algorithms for estimating $\pi$ and plotted their convergence.}
-\cvitem{Earlier work}{\href{https://github.com/AnjaliML/InterStateMigrationIndia}{Inter-state migration analysis} (2022); \href{https://github.com/AnjaliML/FantasyCricket}{fantasy-cricket score modelling} (2017).}
+\cventry{Oct 2026}{E-commerce Customer Segmentation}{Cambridge PACE \& FourthRev (guided course project)}{}{}{%
+\begin{itemize}
+\item Analysed 951,669 transaction rows for 68,300 customers to find groups with different purchasing behaviour; original-unit profiles suggested retention and reactivation hypotheses to test (for example, 11,265 customers at median 24 orders and 45-day recency versus 10,659 at median 3 orders and 1,110-day recency).
+\item Built five customer features at a fixed snapshot date; treated 203,716 repeated customer-order pairs as valid multi-line orders, kept 21 exact duplicate rows because without product IDs copies could not be told from repeated lines, and reconciled one customer's totals against source rows.
+\item Standardised the features and compared K-means ($k = 2$--$10$) using inertia and silhouette; selected $k = 5$ for the highest mean silhouette (0.269 on a fixed, seeded sample of 5,000 customers), documenting the substantial overlap; used PCA (65.1\% of variance in two components), t-SNE and a dendrogram only for exploratory visualisation.
+\item Met the course assessment requirements for data preparation, clustering, visualising customer segments and communicating business insights. The assessor praised the report's clear customer profiles and evidence-based recommendations, writing ``Excellent work. Well done!''
+\end{itemize}}
 
+\cventry{Jul 2026}{\href{https://github.com/AnjaliML/Bayesian-Contour-Predictor}{Bayesian Contour Predictor}}{Public GitHub repository}{}{}{%
+\begin{itemize}
+\item Built a dependency-light Python active-learning tool, deterministic for a given seed, in about eleven days (with researcher physics input and hyperparameter tuning) to choose the next batch of expensive fluid-dynamics simulations for a binary regime map on log-scaled axes, supporting targeted campaign planning.
+\item Implemented generic (kernel-smoothed Beta-Bernoulli) and monotone (local-linear sigmoid) contour estimators with adaptive refinement and a visualiser; added an end-to-end workflow test with the initial engine and ran unit tests after each proposal-engine change; merged the simulator constraint written by the researcher.
+\item Benchmarked against frozen known boundaries, keeping acquisition separate from evaluation (single seed, directional): on the held-out boundary, the local-linear profile matched the earlier profile's precision about 6.5 times faster (3.15\,s vs 20.66\,s); across five screening boundaries, scarcity sampling halved median edge error (0.01093 to 0.00536); kept a 0.125 quota after 0.25 displaced too many boundary points in eight-point batches.
+\item Documented that automatic stopping applies only in monotone mode and that generic mode cannot certify disconnected or multi-valued contours; recommended reserving roughly 10--20\% of each stochastic batch for repeats near disputed labels.
+\end{itemize}}
+
+\cventry{2026}{\href{https://github.com/AnjaliML/DataScience-Python101}{Data Science Python 101}}{Public GitHub repository}{}{}{Developed a Python learning course with lessons, practical exercises, automated checks and accessibility features covering data preparation, analysis, visualisation and model evaluation.}
+
+\cvitem{Earlier work}{\href{https://github.com/AnjaliML/AcademicWebsiteSampling}{University of Delhi website survey sampling} (2016: 18-item questionnaire, 105 responses, random subsample, one-proportion $z$-tests); \href{https://github.com/AnjaliML/InterStateMigrationIndia}{inter-state migration analysis} with geopandas (2022); \href{https://github.com/AnjaliML/ML101}{ML101} (2022--25: Gaussian process regression and Bayesian optimisation).}
+
+\newpage
 \section{Research \& Experience}
-\cventry{Acknowledged 2025}{Regression implementation support}{Research contribution}{}{}{Helped implement a Python regression algorithm to estimate model prefactors for drop-impact research. Named in the acknowledgements of V. Sanjay and D. Lohse, \href{https://doi.org/10.1103/PhysRevLett.134.104003}{Physical Review Letters 134, 104003 (2025)}.}
-\cventry{2022--Apr 2025}{Research collaboration}{Oklahoma State University (remote)}{}{}{Investigated temporal Bayesian optimisation and machine-failure prediction using survival analysis.}
+\cventry{Acknowledged 2025}{Regression Implementation for Drop-Impact Research}{Research contribution}{}{}{%
+\begin{itemize}
+\item Implemented the first version of Python regression code to estimate model prefactors for drop-impact physics research; advised on fitting methods, identified fit problems and recommended checks that informed the research team's modelling decisions.
+\item The code, as refined, produced the force and maximum-spreading prefactors published in \href{https://doi.org/10.1103/PhysRevLett.134.104003}{\textit{Physical Review Letters} 134, 104003 (2025)}. Acknowledged in the paper for help implementing the regression algorithm (a contribution, not co-authorship).
+\item Later contributed to constrained fitting within the same modelling framework.
+\end{itemize}}
+\cventry{2022--Apr 2025}{Research Collaboration}{Oklahoma State University (remote)}{}{}{Investigated temporal Bayesian optimisation and machine-failure prediction using survival analysis.}
 \cventry{2019--20}{Design \& Analysis}{Sureland Industrial Fire Safety Limited}{}{}{Analysed fire-incident data and smoke-detector placement.}
-\cventry{Oct 2026--present}{Learner representative}{Cambridge PACE / FourthRev programme}{}{}{Participated with fellow representatives in the 21 October course-team meeting, raising questions about Python support and assessment guidance and contributing learners' perspectives.}
+
+\section{Leadership \& Representation}
+\cventry{Oct 2026--present}{Learner Representative}{Cambridge PACE \& FourthRev}{}{}{%
+\begin{itemize}
+\item Represented cohort perspectives at the 21 October course-team meeting with Cambridge and FourthRev staff, raising the difficulty of meeting report requirements within the word limit and contributing educational-background context to the discussion of cohort diversity.
+\item Proposed a cohort feedback-collection approach to fellow representatives, combining pod discussions with outreach to learners outside pods and reporting response counts and differing views.
+\item Pointed out that learners' feedback left open whether they wanted more explanation from the tutor or the industry mentor, and asked why Course 2 had no dedicated Python-support sessions; staff confirmed that the Python support channel and Python expert remained available.
+\end{itemize}}
+\cventry{2026--present}{Weekly Peer Pod}{Cambridge PACE \& FourthRev}{}{}{Organise a weekly peer pod of fellow learners (setting the agenda, managing discussions and making sure meeting links work). Before the October segmentation deadline, the pod worked through customer-level aggregation and plain-language interpretation for non-technical readers and agreed to stay focused on the assessment rubric; as learner representative, invited pod members' course feedback.}
 
 \section{Education \& Development}
-\cventry{2026--present}{Data Science with Machine Learning \& AI Career Accelerator}{University of Cambridge Professional and Continuing Education / FourthRev}{}{}{In progress; began August 2026. Applied statistics, Python and data-science projects.}
-\cvitem{2026}{\href{https://www.futurelearn.com/certificates/svp37fa}{Understanding the GDPR}, University of Groningen via FutureLearn; Certificate of Achievement, 97\%.}
+\cventry{Aug 2026--present}{Data Science with Machine Learning \& AI Career Accelerator}{University of Cambridge PACE / FourthRev}{}{}{Course 2 covers supervised learning, TensorFlow/Keras, regularisation, trees and ensembles, with an assessed neural-network and XGBoost student-dropout project in progress.}
+\cventry{Jan 2027}{AI for Problem Solving Online Winter School}{C2D3, University of Cambridge}{}{}{Enrolled (6--8 January 2027); covers LLMs, AI agents and a final-day hackathon.}
+\cvitem{Jul 2026}{\href{https://www.futurelearn.com/certificates/svp37fa}{Understanding the GDPR}, University of Groningen via FutureLearn; Certificate of Achievement (97\% overall).}
+\cvitem{Completed}{\href{https://learn.microsoft.com/en-us/training/powerplatform/power-bi}{Power BI self-paced training}, Microsoft Learn.}
 \cventry{2018}{M.Sc. Statistics}{Hindu College, University of Delhi}{}{}{}
 \cventry{2016}{B.Sc. (Hons) Statistics}{Ramanujan College, University of Delhi}{}{}{}
 
