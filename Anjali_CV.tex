@@ -18,7 +18,7 @@
 \makecvtitle
 
 \section{Profile}
-\cvitem{}{Statistician and data scientist experienced in Python analysis, statistical modelling and reproducible workflows. Work spans customer segmentation, active-learning simulation tooling and Python regression for drop-impact research published in \textit{Physical Review Letters}. Undertaking the Cambridge PACE / FourthRev Data Science with Machine Learning \& AI Career Accelerator.}
+\cvitem{}{Statistician and data scientist experienced in Python analysis, statistical modelling and reproducible workflows. Projects cover student support, customer segmentation, active learning and Python regression for drop-impact research published in \textit{Physical Review Letters}. Undertaking the Cambridge PACE / FourthRev Data Science with Machine Learning \& AI Career Accelerator.}
 \cvitem{Right to work}{UK Global Talent dependant visa (valid to June 2029); no employer sponsorship required.}
 
 \section{Technical Skills}
@@ -28,20 +28,27 @@
 \cvitem{Data protection}{Understanding the GDPR (University of Groningen via FutureLearn, 97\%)}
 
 \section{Selected Projects}
+\cventry{Dec 2026}{\href{https://github.com/AnjaliML/student-support-triage}{Student Support Triage}}{Independent portfolio project \textbar{} \href{https://anjaliml.github.io/student-support-triage/}{Interactive demo}}{}{}{%
+\begin{itemize}
+\item The analysis compares logistic regression, boosted trees and an inactivity rule in Python and SQL (DuckDB), drawing on four weeks of activity for 24,835 learners in the public Open University dataset.
+\item In a later cohort of 7,604 learners, 252 withdrew from their module in the next four weeks. For a shortlist of 760, logistic regression identified 51 of those learners and the inactivity rule identified 49.
+\item Allocating the 760 places by module size raised the count for logistic regression from 51 to 68 in an exploratory comparison. The demo lets users vary the number of places.
+\end{itemize}}
+
 \cventry{Oct 2026}{E-commerce Customer Segmentation}{Cambridge PACE \& FourthRev (guided course project)}{}{}{%
 \begin{itemize}
-\item Analysed 951,669 transaction rows for 68,300 customers to find groups with different purchasing behaviour; original-unit profiles suggested retention and reactivation hypotheses to test (for example, 11,265 customers at median 24 orders and 45-day recency versus 10,659 at median 3 orders and 1,110-day recency).
-\item Built five customer features at a fixed snapshot date; treated 203,716 repeated customer-order pairs as valid multi-line orders, kept 21 exact duplicate rows because without product IDs copies could not be told from repeated lines, and reconciled one customer's totals against source rows.
-\item Standardised the features and compared K-means ($k = 2$--$10$) using inertia and silhouette; selected $k = 5$ for the highest mean silhouette (0.269 on a fixed, seeded sample of 5,000 customers), documenting the substantial overlap; used PCA (65.1\% of variance in two components), t-SNE and a dendrogram only for exploratory visualisation.
-\item Met the course assessment requirements for data preparation, clustering, visualising customer segments and communicating business insights. The assessor praised the report's clear customer profiles and evidence-based recommendations, writing ``Excellent work. Well done!''
+\item Analysed 951,669 transaction rows for 68,300 customers. Two groups differed sharply in median orders (24 vs 3) and days since last purchase (45 vs 1,110), suggesting retention and reactivation tests.
+\item Built five customer features at a fixed date. Retained 203,716 repeated customer-order pairs as multi-line orders and 21 exact duplicates indistinguishable from repeated lines without product IDs. Reconciled one customer's totals against the source records.
+\item Standardised the features and compared K-means ($k=2$--$10$) using inertia and silhouette. Five clusters gave the highest mean silhouette (0.269 on a fixed sample of 5,000). Used PCA, t-SNE and a dendrogram to examine overlap.
+\item Met the assessment requirements. The assessor praised the clear customer profiles and evidence-based recommendations, writing ``Excellent work. Well done!''
 \end{itemize}}
 
 \cventry{Jul 2026}{\href{https://github.com/AnjaliML/Bayesian-Contour-Predictor}{Bayesian Contour Predictor}}{Public GitHub repository}{}{}{%
 \begin{itemize}
-\item Built a dependency-light Python active-learning tool, deterministic for a given seed, in about eleven days (with researcher physics input and hyperparameter tuning) to choose the next batch of expensive fluid-dynamics simulations for a binary regime map on log-scaled axes, supporting targeted campaign planning.
-\item Implemented generic (kernel-smoothed Beta-Bernoulli) and monotone (local-linear sigmoid) contour estimators with adaptive refinement and a visualiser; added an end-to-end workflow test with the initial engine and ran unit tests after each proposal-engine change; merged the simulator constraint written by the researcher.
-\item Benchmarked against frozen known boundaries, keeping acquisition separate from evaluation (single seed, directional): on the held-out boundary, the local-linear profile matched the earlier profile's precision about 6.5 times faster (3.15\,s vs 20.66\,s); across five screening boundaries, scarcity sampling halved median edge error (0.01093 to 0.00536); kept a 0.125 quota after 0.25 displaced too many boundary points in eight-point batches.
-\item Documented that automatic stopping applies only in monotone mode and that generic mode cannot certify disconnected or multi-valued contours; recommended reserving roughly 10--20\% of each stochastic batch for repeats near disputed labels.
+\item Built a reproducible Python tool to select the next batch of fluid-dynamics simulations for a binary regime map on log-scaled axes, with physics input and hyperparameter tuning from the researcher.
+\item Implemented kernel-smoothed Beta-Bernoulli and monotone local-linear sigmoid estimators, adaptive refinement and a visualiser. Tested the workflow and integrated the researcher's simulator constraint.
+\item On a held-out boundary, the local-linear model matched the earlier model's precision about 6.5 times faster (3.15\,s vs 20.66\,s). Across five screening boundaries, scarcity sampling halved median edge error (0.01093 to 0.00536). These single-seed comparisons are indicative.
+\item Documented that automatic stopping applies only in monotone mode and that generic mode cannot certify disconnected or multi-valued contours. Recommended reserving 10--20\% of each stochastic batch for repeats near disputed labels.
 \end{itemize}}
 
 \cventry{2026}{\href{https://github.com/AnjaliML/DataScience-Python101}{Data Science Python 101}}{Public GitHub repository}{}{}{Developed a Python learning course with lessons, practical exercises, automated checks and accessibility features covering data preparation, analysis, visualisation and model evaluation.}
@@ -69,7 +76,7 @@
 \cventry{2026--present}{Weekly Peer Pod}{Cambridge PACE \& FourthRev}{}{}{Organise a weekly peer pod of fellow learners (setting the agenda, managing discussions and making sure meeting links work). Before the October segmentation deadline, the pod worked through customer-level aggregation and plain-language interpretation for non-technical readers and agreed to stay focused on the assessment rubric; as learner representative, invited pod members' course feedback.}
 
 \section{Education \& Development}
-\cventry{Aug 2026--present}{Data Science with Machine Learning \& AI Career Accelerator}{University of Cambridge PACE / FourthRev}{}{}{Course 2 covers supervised learning, TensorFlow/Keras, regularisation, trees and ensembles, with an assessed neural-network and XGBoost student-dropout project in progress.}
+\cventry{Aug 2026--present}{Data Science with Machine Learning \& AI Career Accelerator}{University of Cambridge PACE / FourthRev}{}{}{Course 2 covered supervised learning, TensorFlow/Keras, regularisation, trees and ensembles. The course project compared a neural network with XGBoost for predicting student dropout.}
 \cventry{Jan 2027}{AI for Problem Solving Online Winter School}{C2D3, University of Cambridge}{}{}{Enrolled (6--8 January 2027); covers LLMs, AI agents and a final-day hackathon.}
 \cvitem{Jul 2026}{\href{https://www.futurelearn.com/certificates/svp37fa}{Understanding the GDPR}, University of Groningen via FutureLearn; Certificate of Achievement (97\% overall).}
 \cvitem{Completed}{\href{https://learn.microsoft.com/en-us/training/powerplatform/power-bi}{Power BI self-paced training}, Microsoft Learn.}
